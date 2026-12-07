@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vaibbhubb.in/w — 3-Month Transformation & Workout Protocol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#0b0f17',
+            card: '#131926',
+            cardHover: '#182032',
+            borderDark: '#1e293b',
+            cyanAccent: '#06b6d4',
+            cyanGlow: '#22d3ee',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for horizontal tab bar and sleek dark styling */
+    body {
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .cyan-glow {
+      box-shadow: 0 0 20px -4px rgba(6, 182, 212, 0.35);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Header & Route Indicator -->
+  <header class="border-b border-[#1e293b] bg-[#0b0f17]/95 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs uppercase tracking-widest px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+            vaibbhubb.in/w
+          </span>
+          <span class="font-mono text-xs text-slate-400">12-Week Aggressive Recomp</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+          Vaibhav Gupta <span class="text-cyan-400 font-normal text-base sm:text-lg">— Strength &bull; Muscle &bull; Endurance</span>
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300">
+        <span class="px-2.5 py-1 rounded-lg bg-[#131926] border border-[#1e293b]">5&apos;8&quot; &bull; 66 kg</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#131926] border border-[#1e293b] text-cyan-300">80 Min/Session</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#131926] border border-[#1e293b] text-emerald-400">1,850–1,950 kcal</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Horizontal Tab Navigation Bar -->
+  <nav aria-label="Workout Schedule Tabs" class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-[#1e293b]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div id="tab-bar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5">
+        <!-- Tabs injected dynamically via JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="app-content" class="max-w-5xl mx-auto px-4 py-6 pb-20">
+    <!-- Active Tab View injected dynamically -->
+  </main>
+
+  <!-- Toast / Status Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#131926] border border-cyan-500/50 text-cyan-200 text-xs font-mono px-4 py-2.5 rounded-xl shadow-xl">
+    Saved to local device
+  </div>
+
+  <!-- Full-Screen Anatomical Image Inspection Modal -->
+  <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-[#131926] border border-cyan-500/40 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1e293b]">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Anatomical Form Guide</span>
+          <h4 id="modal-title" class="text-sm sm:text-base font-bold text-white"></h4>
+        </div>
+        <button type="button" onclick="closeImageModal()" class="px-3 py-1 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#1e293b] text-xs font-mono text-slate-300">
+          Close &times;
+        </button>
+      </div>
+      <div class="bg-white p-3 sm:p-4 flex items-center justify-center">
+        <img id="modal-img" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded-lg" />
+      </div>
+      <div class="px-4 py-2.5 bg-[#0b0f17] border-t border-[#1e293b] flex items-center justify-between text-xs">
+        <span id="modal-target" class="text-cyan-300 font-medium"></span>
+        <span class="font-mono text-[11px] text-slate-400">Tap outside to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HIGH-RESOLUTION ANATOMICAL EXERCISE ILLUSTRATIONS
+    // =========================================================================
+    const EXERCISE_IMAGES = {
+      benchFlat: 'images/10_flat_barbell_bench_press.png',
+      inclineDbPress: 'images/07_incline_dumbbell_press.png',
+      pecDeckFly: 'images/21_pec_deck_chest_fly.png',
+      tricepOverhead: 'images/17_seated_overhead_dumbbell_tricep_extension.png',
+      tricepPushdown: 'images/06_cable_tricep_rope_pushdown.png',
+      latPulldown: 'images/19_wide_grip_lat_pulldown.png',
+      seatedRow: 'images/12_seated_cable_row.png',
+      straightArmPull: 'images/14_straight_arm_cable_pulldown.png',
+      bicepCurl: 'images/02_standing_alternating_dumbbell_bicep_curl.png',
+      facePull: 'images/16_cable_rope_face_pull.png',
+      squat: 'images/15_barbell_back_squat.png',
+      rdl: 'images/11_dumbbell_romanian_deadlift.png',
+      legPress: 'images/03_45_degree_leg_press.png',
+      calfRaise: 'images/20_standing_calf_raise.png',
+      inclineBbPress: 'images/22_incline_barbell_bench_press.png',
+      shoulderPress: 'images/18_seated_dumbbell_overhead_shoulder_press.png',
+      lateralRaise: 'images/04_standing_dumbbell_lateral_raise.png',
+      lowToHighFly: 'images/09_low_to_high_cable_crossover_fly.png',
+      benchDips: 'images/27_bench_dips.png',
+      singleArmRow: 'images/23_single_arm_dumbbell_row.png',
+      neutralLatPull: 'images/05_close_neutral_grip_v_bar_lat_pulldown.png',
+      rearDeltFly: 'images/28_reverse_pec_deck_rear_delt_fly.png',
+      inclineCurl: 'images/13_seated_incline_dumbbell_bicep_curl.png',
+      hammerCurl: 'images/26_standing_dumbbell_hammer_curl.png',
+      deadlift: 'images/01_conventional_barbell_deadlift.png',
+      splitSquat: 'images/25_bulgarian_split_squat.png',
+      pushup: 'images/24_push_ups.png',
+      cableLateral: 'images/08_single_arm_cable_lateral_raise.png'
+    };
+
+    // =========================================================================
+    // 2. COMPLETE WORKOUT & FAQ DATA STRUCTURE
+    // =========================================================================
+    const TABS = [
+      { id: 'faq', label: 'FAQ', short: 'FAQ & Diet' },
+      { id: 'monday', label: 'Monday', short: 'Push A' },
+      { id: 'tuesday', label: 'Tuesday', short: 'Pull A' },
+      { id: 'wednesday', label: 'Wednesday', short: 'Legs' },
+      { id: 'thursday', label: 'Thursday', short: 'Push B' },
+      { id: 'friday', label: 'Friday', short: 'Pull B' },
+      { id: 'saturday', label: 'Saturday', short: 'Conditioning' }
+    ];
+
+    const WORKOUT_DAYS = {
+      monday: {
+        dayTitle: 'Monday — Push A',
+        focus: 'Heavy Chest & Triceps + Abs & Incline Walk',
+        objective: 'Upper & mid-chest thickness lifts the pectoral shelf and pulls skin tight over stubborn chest fat.',
+        timeline: { warmup: '10m Dynamic + 2 Warm-up Sets', lifting: '45m Heavy Push Lifting', finisher: '25m Abs + Incline Walk' },
+        exercises: [
+          {
+            id: 'mon-1',
+            name: 'Flat Barbell Bench Press',
+            setsReps: '4 × 6–8',
+            startWeight: '30–35 kg BB (or 15 kg DBs)',
+            target: 'Mid-Pectorals, Anterior Deltoids & Triceps',
+            cue: 'Pinch shoulder blades back, tuck elbows at 45°, lower bar to mid-chest with control, press explosively without bouncing.',
+            img: EXERCISE_IMAGES.benchFlat
+          },
+          {
+            id: 'mon-2',
+            name: 'Incline Dumbbell Press (30° Bench)',
+            setsReps: '4 × 8–10',
+            startWeight: '12.5 kg DBs (Goal: 15 kg)',
+            target: 'Upper Pectorals (Chest Shelf) & Front Delts',
+            cue: 'Set bench to 30° (one notch above flat). Lower dumbbells for 2 seconds to upper chest; drive up without clanking weights.',
+            img: EXERCISE_IMAGES.inclineDbPress
+          },
+          {
+            id: 'mon-3',
+            name: 'Pec-Deck / Cable Chest Fly',
+            setsReps: '3 × 12–15',
+            startWeight: '20–25 kg Stack',
+            target: 'Inner & Outer Pectoral Isolation',
+            cue: 'Keep a slight soft bend in elbows. Bring handles together in front of sternum and hold a hard 1-second squeeze.',
+            img: EXERCISE_IMAGES.pecDeckFly
+          },
+          {
+            id: 'mon-4',
+            name: 'Overhead Dumbbell Tricep Extension',
+            setsReps: '3 × 10–12',
+            startWeight: '12.5–15 kg Single DB',
+            target: 'Triceps Long Head (Arm Thickness)',
+            cue: 'Cup one dumbbell overhead with both hands. Keep elbows pointed forward/up, lower behind head for deep stretch, extend fully.',
+            img: EXERCISE_IMAGES.tricepOverhead
+          },
+          {
+            id: 'mon-5',
+            name: 'Tricep Rope Pushdown',
+            setsReps: '3 × 12',
+            startWeight: '15–20 kg Cable',
+            target: 'Triceps Lateral & Medial Heads',
+            cue: 'Pin elbows tight to your ribs. Push rope down and flare the ends apart at the bottom for full lockout.',
+            img: EXERCISE_IMAGES.tricepPushdown
+          }
+        ],
+        finisher: {
+          title: '25-Minute Post-Workout Abs & Incline Walk',
+          whyAfter: 'Performed AFTER lifting so your chest and triceps get 100% of your glycogen and strength first.',
+          items: [
+            { name: 'Hanging Leg / Knee Raises', protocol: '3 sets × 12 reps — Curl pelvis upward slowly; avoid swinging momentum.' },
+            { name: 'Incline Treadmill Walk', protocol: '20 mins @ 12–15% incline, 5.0–5.5 km/h — Hands off handrails; steady fat burn without spiking hunger.' }
+          ]
+        }
+      },
+
+      tuesday: {
+        dayTitle: 'Tuesday — Pull A',
+        focus: 'Back Width & Biceps + Cycling Intervals',
+        objective: 'Building upper-back lat width creates a V-taper that immediately makes your waist and chest look tighter.',
+        timeline: { warmup: '10m Shoulder Mobility + Warm-up', lifting: '45m Back Width & Biceps', finisher: '25m Cycling Intervals' },
+        exercises: [
+          {
+            id: 'tue-1',
+            name: 'Lat Pulldown / Assisted Pull-ups',
+            setsReps: '4 × 6–8',
+            startWeight: '35–40 kg Stack',
+            target: 'Latissimus Dorsi (Upper Back Width)',
+            cue: 'Grip slightly outside shoulder width. Drive elbows straight down toward hips and pull bar to upper chest.',
+            img: EXERCISE_IMAGES.latPulldown
+          },
+          {
+            id: 'tue-2',
+            name: 'Seated Cable / Chest-Supported Row',
+            setsReps: '4 × 8–10',
+            startWeight: '35–40 kg Stack',
+            target: 'Mid-Back, Rhomboids & Lats',
+            cue: 'Keep torso tall without swinging back. Pull handle to lower ribs and squeeze shoulder blades together for 1 second.',
+            img: EXERCISE_IMAGES.seatedRow
+          },
+          {
+            id: 'tue-3',
+            name: 'Straight-Arm Cable Pulldown',
+            setsReps: '3 × 12',
+            startWeight: '15–20 kg Stack',
+            target: 'Lower Lats & Serratus (Side Chest Tie-in)',
+            cue: 'Hinge slightly forward at hips with straight arms. Sweep bar down to thighs using lats rather than triceps.',
+            img: EXERCISE_IMAGES.straightArmPull
+          },
+          {
+            id: 'tue-4',
+            name: 'Standing Dumbbell / Barbell Curl',
+            setsReps: '3 × 10',
+            startWeight: '10 kg DBs (Goal: 12.5 kg)',
+            target: 'Biceps Brachii',
+            cue: 'Lock elbows beside your torso—zero lower-back swinging. Lower the dumbbells slowly over 2 full seconds.',
+            img: EXERCISE_IMAGES.bicepCurl
+          },
+          {
+            id: 'tue-5',
+            name: 'Rope Face Pulls',
+            setsReps: '3 × 15',
+            startWeight: '15 kg Stack',
+            target: 'Rear Deltoids, Mid-Traps & Posture',
+            cue: 'Set pulley at eye level. Pull rope toward forehead while pulling hands apart; fixes rounded shoulders so chest stands proud.',
+            img: EXERCISE_IMAGES.facePull
+          }
+        ],
+        finisher: {
+          title: '25-Minute Post-Workout Stationary Cycling Intervals',
+          whyAfter: 'High calorie output (220–260 kcal) with zero joint impact ahead of Wednesday leg day.',
+          items: [
+            { name: 'HIIT Spin Rounds (20 mins)', protocol: '10 rounds × [1 min fast high-resistance sprint + 1 min moderate recovery pedal].' },
+            { name: 'Active Cooldown (5 mins)', protocol: '5 mins easy low-resistance spin to flush lactate and bring heart rate down.' }
+          ]
+        }
+      },
+
+      wednesday: {
+        dayTitle: 'Wednesday — Legs',
+        focus: 'Strength & Endurance + Core & Elliptical',
+        objective: 'Training the largest muscles in your body spikes whole-body metabolic calorie burn for up to 36 hours.',
+        timeline: { warmup: '10m Hip/Ankle Prep + Light Squats', lifting: '45m Heavy Lower Body', finisher: '25m Core + Elliptical' },
+        exercises: [
+          {
+            id: 'wed-1',
+            name: 'Barbell Back Squat',
+            setsReps: '4 × 6–8',
+            startWeight: '25–35 kg BB (or 17.5 kg Goblet)',
+            target: 'Quadriceps, Glutes & Core Bracing',
+            cue: 'Feet shoulder-width apart, brace abs hard. Sit hips back and down until thighs hit parallel, drive up through mid-foot.',
+            img: EXERCISE_IMAGES.squat
+          },
+          {
+            id: 'wed-2',
+            name: 'Dumbbell Romanian Deadlift (RDL)',
+            setsReps: '3 × 8–10',
+            startWeight: '12.5–15 kg DBs',
+            target: 'Hamstrings, Glutes & Spinal Erectors',
+            cue: 'Keep knees softly unlocked and spine flat. Push hips straight backward until deep hamstring stretch, squeeze glutes up.',
+            img: EXERCISE_IMAGES.rdl
+          },
+          {
+            id: 'wed-3',
+            name: '45° Leg Press',
+            setsReps: '3 × 12',
+            startWeight: '60–80 kg Plates',
+            target: 'Quads & Overall Lower-Body Endurance',
+            cue: 'Feet middle of sled. Lower knees deep toward chest without rounding lower back off pad; never slam knees locked at top.',
+            img: EXERCISE_IMAGES.legPress
+          },
+          {
+            id: 'wed-4',
+            name: 'Standing Calf Raises',
+            setsReps: '4 × 15',
+            startWeight: '25–30 kg (or Bodyweight)',
+            target: 'Gastrocnemius & Soleus (Calves)',
+            cue: 'Pause 2 seconds in the bottom stretch, rise high onto big toes, hold 1 second at top. Eliminate all bouncing.',
+            img: EXERCISE_IMAGES.calfRaise
+          }
+        ],
+        finisher: {
+          title: '25-Minute Post-Workout Core & Cross-Trainer/Elliptical',
+          whyAfter: 'Low-impact elliptical flushes sore legs after heavy squats while extending fat oxidation.',
+          items: [
+            { name: 'Cable Crunches', protocol: '3 sets × 15 reps — Kneel facing cable, curl ribs down toward pelvis, exhale hard.' },
+            { name: 'Forearm Plank', protocol: '3 sets × 60 sec — Squeeze glutes and brace abs tightly; keep hips level.' },
+            { name: 'Cross-Trainer / Elliptical', protocol: '15 mins @ moderate-brisk resistance (130–140 RPM) — Continuous steady rhythm.' }
+          ]
+        }
+      },
+
+      thursday: {
+        dayTitle: 'Thursday — Push B',
+        focus: 'Upper Chest & Shoulders + Brisk Incline Walk',
+        objective: 'Second weekly hit on upper chest plus side-delt width creates broader shoulders and a leaner chest profile.',
+        timeline: { warmup: '10m Rotator Cuff + Light Presses', lifting: '45m Upper Chest & Delts', finisher: '25m Brisk Incline Walk' },
+        exercises: [
+          {
+            id: 'thu-1',
+            name: 'Incline Barbell / Smith Press',
+            setsReps: '4 × 6–8',
+            startWeight: '25–30 kg Total',
+            target: 'Clavicular (Upper) Chest Head',
+            cue: 'Lower bar to upper chest just below collarbones, press smoothly upward. Focus on upper pectoral contraction.',
+            img: EXERCISE_IMAGES.inclineBbPress
+          },
+          {
+            id: 'thu-2',
+            name: 'Seated Dumbbell Shoulder Press',
+            setsReps: '4 × 8–10',
+            startWeight: '10 kg DBs (Goal: 12.5 kg)',
+            target: 'Anterior & Medial Deltoids, Triceps',
+            cue: 'Keep elbows angled slightly forward (30° scapular plane). Press overhead without arching lower back away from pad.',
+            img: EXERCISE_IMAGES.shoulderPress
+          },
+          {
+            id: 'thu-3',
+            name: 'Dumbbell Lateral Raises',
+            setsReps: '4 × 12–15',
+            startWeight: '5 kg DBs (Goal: 7.5 kg)',
+            target: 'Lateral (Side) Deltoids — Shoulder Width',
+            cue: 'Lead with elbows up to shoulder height (like pouring water). Lower over 2 full seconds; do not shrug traps.',
+            img: EXERCISE_IMAGES.lateralRaise
+          },
+          {
+            id: 'thu-4',
+            name: 'Low-to-High Cable Fly',
+            setsReps: '3 × 12–15',
+            startWeight: '7.5–10 kg Each Side',
+            target: 'Upper Chest Fibers (Chest Tightening)',
+            cue: 'Set pulleys at lowest notch. Scoop handles upward and together at chin level; squeeze upper chest hard at peak.',
+            img: EXERCISE_IMAGES.lowToHighFly
+          },
+          {
+            id: 'thu-5',
+            name: 'Bench Dips / Skull Crushers',
+            setsReps: '3 × 10',
+            startWeight: 'Bodyweight (+5 kg Plate)',
+            target: 'Triceps & Lower Chest Tie-In',
+            cue: 'Keep back close to bench edge, descend until elbows reach 90°, press up forcefully. Add plate on lap as strength climbs.',
+            img: EXERCISE_IMAGES.benchDips
+          }
+        ],
+        finisher: {
+          title: '25-Minute Post-Workout Brisk Incline Treadmill Walk',
+          whyAfter: 'Glycogen is depleted after pressing, maximizing direct fat burning without taxing leg recovery.',
+          items: [
+            { name: 'Brisk Incline Walk', protocol: '25 mins @ 12% incline, 5.5 km/h — STRICT RULE: No holding handrails; swing arms naturally.' }
+          ]
+        }
+      },
+
+      friday: {
+        dayTitle: 'Friday — Pull B',
+        focus: 'Back Thickness & Arms + Abs & Rowing',
+        objective: 'Heavy rowing builds dense upper-back thickness while incline & hammer curls add arm size.',
+        timeline: { warmup: '10m Thoracic Mobility + Warm-up', lifting: '45m Back Thickness & Arms', finisher: '25m Abs + Rowing/Bike' },
+        exercises: [
+          {
+            id: 'fri-1',
+            name: 'Barbell Bent-Over Row',
+            setsReps: '4 × 6–8',
+            startWeight: '25–30 kg Barbell',
+            target: 'Upper/Mid Back, Traps, Lats & Rear Delts',
+            cue: 'Hinge torso to 45° with flat spine. Pull barbell into lower sternum/upper stomach and lower under full control.',
+            img: EXERCISE_IMAGES.neutralLatPull
+          },
+          {
+            id: 'fri-2',
+            name: 'Single-Arm Dumbbell Row',
+            setsReps: '3 × 10/arm',
+            startWeight: '15 kg DB (Goal: 17.5–20 kg)',
+            target: 'Lats & Rhomboids (Unilateral Thickness)',
+            cue: 'Brace knee and hand on bench. Pull dumbbell toward hip pocket rather than straight up to shoulder.',
+            img: EXERCISE_IMAGES.singleArmRow
+          },
+          {
+            id: 'fri-3',
+            name: 'Reverse Pec-Deck Rear Delt Fly',
+            setsReps: '3 × 15',
+            startWeight: '15–20 kg (or 5 kg DBs)',
+            target: 'Posterior (Rear) Deltoids',
+            cue: 'Sweep hands wide in an arc using the back of your shoulders rather than pinching shoulder blades together early.',
+            img: EXERCISE_IMAGES.rearDeltFly
+          },
+          {
+            id: 'fri-4',
+            name: 'Incline Dumbbell Curl',
+            setsReps: '3 × 10',
+            startWeight: '7.5–10 kg DBs',
+            target: 'Biceps Long Head (Deep Stretch)',
+            cue: 'Sit back on 45° bench with arms hanging straight down behind torso. Curl without letting elbows drift forward.',
+            img: EXERCISE_IMAGES.inclineCurl
+          },
+          {
+            id: 'fri-5',
+            name: 'Hammer Curl (Neutral Grip)',
+            setsReps: '3 × 12',
+            startWeight: '10–12.5 kg DBs',
+            target: 'Brachialis & Forearms (Arm Thickness)',
+            cue: 'Keep palms facing each other throughout the rep. Builds the brachialis muscle underneath to push bicep peak higher.',
+            img: EXERCISE_IMAGES.hammerCurl
+          }
+        ],
+        finisher: {
+          title: '25-Minute Post-Workout Abs & Rowing / Brisk Cycling',
+          whyAfter: 'Targets upper/lower abs and obliques before a steady 15-minute metabolic flush.',
+          items: [
+            { name: 'Decline Bench Crunches', protocol: '3 sets × 15 reps — Control descent; exhale forcefully at top contraction.' },
+            { name: 'Bicycle Crunches', protocol: '3 sets × 20 total reps — Slow, deliberate elbow-to-opposite-knee rotation.' },
+            { name: 'Rowing Machine or Brisk Cycling', protocol: '15 mins @ vigorous continuous effort — Keep breathing elevated for the full 15 mins.' }
+          ]
+        }
+      },
+
+      saturday: {
+        dayTitle: 'Saturday — Full-Body & Conditioning',
+        focus: 'Posterior Chain, Weak Points & Endurance Circuit',
+        objective: 'High-output athletic stamina and weak-point volume right before Sunday full rest.',
+        timeline: { warmup: '10m Full-Body Dynamic Warm-up', lifting: '45m Deadlift & Weak Points', finisher: '25m Stairmaster + Circuit' },
+        exercises: [
+          {
+            id: 'sat-1',
+            name: 'Conventional Deadlift',
+            setsReps: '3 × 5–6',
+            startWeight: '35–45 kg Barbell',
+            target: 'Full Posterior Chain, Core, Grip & Strength',
+            cue: 'Bar over mid-foot, chest proud, lats tight. Push the floor away with legs and stand tall; keep bar close to shins.',
+            img: EXERCISE_IMAGES.deadlift
+          },
+          {
+            id: 'sat-2',
+            name: 'Dumbbell Bulgarian Split Squats',
+            setsReps: '3 × 10/leg',
+            startWeight: '7.5–10 kg DBs',
+            target: 'Quads, Glutes & Single-Leg Stamina',
+            cue: 'Rear foot elevated on bench. Drop back knee straight toward floor and drive up through front heel.',
+            img: EXERCISE_IMAGES.splitSquat
+          },
+          {
+            id: 'sat-3',
+            name: 'Push-Ups to Near-Failure',
+            setsReps: '3 × Max Reps',
+            startWeight: 'Bodyweight (3-sec descent)',
+            target: 'Chest Endurance & Pectoral Definition',
+            cue: 'Lower chest 1 inch from floor over 3 seconds, pause 1 sec, press fast. Stop 1 rep short of technical failure.',
+            img: EXERCISE_IMAGES.pushup
+          },
+          {
+            id: 'sat-4',
+            name: 'Cable / Dumbbell Lateral Raises',
+            setsReps: '3 × 15/arm',
+            startWeight: '2.5–5 kg Cable / 5 kg DB',
+            target: 'Side Delts (Weak-Point Volume)',
+            cue: 'Constant tension across the entire range of motion to break past the 5 kg lateral raise plateau.',
+            img: EXERCISE_IMAGES.cableLateral
+          }
+        ],
+        finisher: {
+          title: '25-Minute Stairmaster & High-Intensity Conditioning Circuit',
+          whyAfter: 'Maximum weekly endurance and fat-burn push heading into Sunday recovery.',
+          items: [
+            { name: 'Stairmaster / High-Incline Walk', protocol: '10 mins @ steady climbing pace (14–15% incline if using treadmill).' },
+            { name: 'Endurance Circuit (15 mins)', protocol: '40s work / 20s rest × 3–4 rounds: Kettlebell swings, mountain climbers, jumping jacks, battle ropes.' }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (LOCALSTORAGE + URL HASH ROUTING)
+    // =========================================================================
+    const STORAGE_KEY_CHECKS = 'vaibbhubb_w_checks_v1';
+    const STORAGE_KEY_TRACKER = 'vaibbhubb_w_tracker_v1';
+
+    let activeTab = 'faq';
+    let checkedExercises = {};
+    let trackerRows = [];
+
+    function loadState() {
+      try {
+        const savedChecks = localStorage.getItem(STORAGE_KEY_CHECKS);
+        if (savedChecks) checkedExercises = JSON.parse(savedChecks);
+      } catch (e) {
+        checkedExercises = {};
+      }
+
+      try {
+        const savedTracker = localStorage.getItem(STORAGE_KEY_TRACKER);
+        if (savedTracker) {
+          trackerRows = JSON.parse(savedTracker);
+        } else {
+          trackerRows = Array.from({ length: 12 }, (_, i) => ({
+            week: i + 1,
+            weight: i === 0 ? '66.0' : '',
+            chest: '',
+            waist: ''
+          }));
+        }
+      } catch (e) {
+        trackerRows = Array.from({ length: 12 }, (_, i) => ({
+          week: i + 1,
+          weight: i === 0 ? '66.0' : '',
+          chest: '',
+          waist: ''
+        }));
+      }
+    }
+
+    function showToast(msg = 'Saved locally') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 1800);
+    }
+
+    function toggleExerciseCheck(exId) {
+      checkedExercises[exId] = !checkedExercises[exId];
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedExercises));
+      } catch (e) {}
+      renderContent();
+      showToast(checkedExercises[exId] ? 'Set logged ✓' : 'Unchecked');
+    }
+
+    function resetDayChecks(dayKey) {
+      const day = WORKOUT_DAYS[dayKey];
+      if (!day) return;
+      day.exercises.forEach(ex => {
+        delete checkedExercises[ex.id];
+      });
+      delete checkedExercises[`${dayKey}-finisher`];
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedExercises));
+      } catch (e) {}
+      renderContent();
+      showToast(`${day.dayTitle.split('—')[0].trim()} reset`);
+    }
+
+    function openImageModal(title, target, imgSrc) {
+      const modal = document.getElementById('image-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-target').textContent = `Trains: ${target}`;
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = imgSrc;
+      modalImg.alt = title;
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    function updateTrackerCell(weekIndex, field, value) {
+      if (!trackerRows[weekIndex]) return;
+      trackerRows[weekIndex][field] = value;
+      try {
+        localStorage.setItem(STORAGE_KEY_TRACKER, JSON.stringify(trackerRows));
+        showToast(`Week ${weekIndex + 1} updated`);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. RENDER NAVIGATION & VIEWS
+    // =========================================================================
+    function renderTabs() {
+      const tabBar = document.getElementById('tab-bar');
+      tabBar.innerHTML = TABS.map(tab => {
+        const isActive = activeTab === tab.id;
+        return `
+          <button
+            type="button"
+            onclick="selectTab('${tab.id}')"
+            aria-current="${isActive ? 'page' : 'false'}"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-cyan-500 text-slate-950 border-cyan-400 cyan-glow font-bold'
+                : 'bg-[#131926] text-slate-300 border-[#1e293b] hover:border-cyan-500/40 hover:text-white'
+            }"
+          >
+            <span>${tab.label}</span>
+            <span class="hidden md:inline font-mono text-[11px] ${isActive ? 'text-slate-900/80' : 'text-slate-500'}">
+              (${tab.short})
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFAQ() {
+      return `
+        <div class="space-y-6">
+          <!-- Hero Intro Banner -->
+          <section class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">Physiology &amp; Strategy Brief</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Fixing the &ldquo;Skinny-Fat&rdquo; Trap in 12 Weeks</h2>
+                <p class="text-sm text-slate-300 mt-2 leading-relaxed max-w-3xl">
+                  At <strong class="text-white">5&apos;8&quot; and 66 kg</strong>, dropping scale weight while keeping chest and belly fat happens when you eat too little without heavy resistance training or adequate protein—forcing your body to burn muscle instead of fat. Your priority order is <span class="text-cyan-300 font-semibold">1. Strength &rarr; 2. Muscle &rarr; 3. Endurance</span>.
+                </p>
+              </div>
+              <div class="shrink-0 bg-[#0b0f17] border border-[#1e293b] rounded-xl p-3.5 font-mono text-xs space-y-1.5">
+                <div class="text-slate-400">DAILY SUPPLEMENT ANCHOR</div>
+                <div class="text-cyan-400 font-bold text-sm">3–5g Creatine Monohydrate</div>
+                <div class="text-slate-400">Take daily (even Sundays) for fuller muscle bellies &amp; strength.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Calorie & Macro Cards -->
+          <section>
+            <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-3">01 // Daily Calorie &amp; Macro Targets</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-4">
+                <div class="text-xs font-mono text-slate-400">BMR (EXISTING AT REST)</div>
+                <div class="text-2xl font-extrabold font-mono text-white mt-1">~1,650 <span class="text-sm font-normal text-slate-400">kcal</span></div>
+                <p class="text-xs text-slate-400 mt-1.5">Baseline calories burned daily just to keep vital organs running.</p>
+              </div>
+              <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-4">
+                <div class="text-xs font-mono text-slate-400">MAINTENANCE (TDEE)</div>
+                <div class="text-2xl font-extrabold font-mono text-white mt-1">2,350–2,450 <span class="text-sm font-normal text-slate-400">kcal</span></div>
+                <p class="text-xs text-slate-400 mt-1.5">Total daily burn including walking and 6&times;/week 80-min lifting.</p>
+              </div>
+              <div class="bg-[#131926] border border-cyan-500/50 rounded-2xl p-4 cyan-glow">
+                <div class="text-xs font-mono text-cyan-400">AGGRESSIVE TARGET INTAKE</div>
+                <div class="text-2xl font-extrabold font-mono text-cyan-300 mt-1">1,850–1,950 <span class="text-sm font-normal text-cyan-200/70">kcal</span></div>
+                <p class="text-xs text-slate-300 mt-1.5">Steady ~500 kcal deficit. Macros: <strong class="text-white">55–65g Fats</strong> &bull; <strong class="text-white">210–230g Carbs</strong>.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phased Protein Ramp-Up & Soya Chunks Guide -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+              <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-3">02 // Phased Protein Ramp-Up (Pure Veg, No Eggs)</h3>
+              <p class="text-xs text-slate-300 mb-3 leading-relaxed">
+                Jumping from 20g to 100g overnight causes digestive bloating and breaks home eating routines. Ramp up gradually using budget lacto-vegetarian home staples:
+              </p>
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-[#0b0f17] border border-cyan-500/40">
+                  <div class="flex justify-between font-mono font-bold text-cyan-300">
+                    <span>MONTH 1 TARGET (WEEKS 1–4)</span>
+                    <span>50–55g Protein / Day</span>
+                  </div>
+                  <p class="text-slate-300 mt-1">Home rotis/sabzi + 400ml toned milk + 1 bowl curd + 1 katori thick dal/chana/rajma + 30–50g dry soya chunks (4–5&times;/wk) or 80–100g paneer.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#1e293b]">
+                  <div class="flex justify-between font-mono font-bold text-slate-200">
+                    <span>MONTH 2–3 SCALE-UP (WEEKS 5–12)</span>
+                    <span>80–100g Protein / Day</span>
+                  </div>
+                  <p class="text-slate-400 mt-1">Keep Month 1 base + increase paneer to 100g, add 2 tbsp sattu/roasted chana, or optionally add 1 scoop fermented yeast/plant protein if budget permits.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+              <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-3">03 // Making Soya Chunks Edible &amp; Tasty</h3>
+              <ul class="space-y-2.5 text-xs text-slate-300">
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-cyan-400 font-bold">01.</span>
+                  <span><strong class="text-white">Macros &amp; Frequency:</strong> 100g dry soya has 345 kcal &amp; 52g protein. Eat <strong class="text-cyan-300">30–50g dry (15–26g protein) 4–5 days/week</strong>—clinically safe with zero negative effect on male hormones.</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-cyan-400 font-bold">02.</span>
+                  <span><strong class="text-white">The Squeeze Technique:</strong> Boil 3–4 mins until soft, rinse immediately in cold water, and <strong class="text-cyan-300">squeeze firmly between palms</strong> until no water drips (eliminates raw soy taste &amp; spongy texture).</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="font-mono text-cyan-400 font-bold">03.</span>
+                  <span><strong class="text-white">Home Kitchen Integration:</strong> Stir-fry squeezed chunks with ginger-garlic, onion, capsicum, and Indian spices (jeera, haldi, garam masala, lemon), or fold directly into home sabzi.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Cardio Timing, Chest Fat & Progressive Overload -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+              <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-3">04 // Chest Fat &amp; Cardio Timing Rules</h3>
+              <ul class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                <li><strong class="text-white">Always Do Cardio AFTER Lifting:</strong> Heavy sets need full glycogen and nervous system focus. Hard cardio beforehand drains pressing strength. Only do 5–7 mins light warm-up before weights; save the 25-min cardio finisher for after weights when fat oxidation peaks.</li>
+                <li><strong class="text-white">Spot Reduction Is a Myth:</strong> Endless crunches or flies won&apos;t melt local fat. Upper-chest incline pressing builds the pectoral shelf to pull skin tight while the steady 500 kcal deficit strips total body fat.</li>
+                <li><strong class="text-white">Break the Day-5 Binge Cycle:</strong> Never starve for 4 days. Eat your full 1,850–1,950 kcal evenly daily, and schedule <strong class="text-cyan-300">1 planned controlled Sunday treat meal</strong> within your calorie cap.</li>
+              </ul>
+            </div>
+
+            <div class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+              <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-3">05 // Starting Benchmarks &amp; Double Progression</h3>
+              <p class="text-xs text-slate-300 mb-3 leading-relaxed">
+                Workouts are calibrated to your current strength (<strong class="text-white">12.5 kg chest presses, 10 kg bicep curls, 5 kg lateral raises</strong>). Never ego-lift—use <strong class="text-cyan-300">Double Progression</strong>:
+              </p>
+              <div class="p-3.5 rounded-xl bg-[#0b0f17] border border-[#1e293b] space-y-2 text-xs font-mono">
+                <div class="text-slate-300"><span class="text-cyan-400">STEP 1:</span> Pick a weight where you hit the bottom of the rep range (e.g., 8 reps) with 1–2 reps in reserve.</div>
+                <div class="text-slate-300"><span class="text-cyan-400">STEP 2:</span> Add reps each week until you hit the top of the range cleanly across all sets (e.g., 10 or 12 reps).</div>
+                <div class="text-cyan-300"><span class="text-cyan-400">STEP 3:</span> Increase weight by +2.5 kg next session and repeat.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive 12-Week Progress Tracker -->
+          <section class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400">06 // Interactive 12-Week Progress Log (Sunday Morning Empty Stomach)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Auto-saved to your browser. Track chest &amp; waist inches dropping even when scale weight stabilizes.</p>
+              </div>
+              <span class="font-mono text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg self-start">
+                localStorage Synced
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs font-mono">
+                <thead>
+                  <tr class="border-b border-[#1e293b] text-slate-400">
+                    <th class="py-2.5 px-3">WEEK</th>
+                    <th class="py-2.5 px-3">WEIGHT (KG)</th>
+                    <th class="py-2.5 px-3">CHEST (IN)</th>
+                    <th class="py-2.5 px-3">WAIST / NAVEL (IN)</th>
+                    <th class="py-2.5 px-3 hidden sm:table-cell">PHASE MILESTONE</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#1e293b]/70">
+                  ${trackerRows.map((row, idx) => {
+                    const milestone =
+                      row.week <= 4 ? 'Month 1: 50–55g Protein + Form Lock' :
+                      row.week <= 8 ? 'Month 2: 75–85g Protein + +2.5kg Lifts' :
+                      'Month 3: 85–100g Protein + Peak Conditioning';
+                    return `
+                      <tr class="hover:bg-[#182032]/60 transition-colors">
+                        <td class="py-2 px-3 font-bold text-cyan-400">Wk ${String(row.week).padStart(2, '0')}</td>
+                        <td class="py-1.5 px-3">
+                          <input
+                            type="number"
+                            step="0.1"
+                            placeholder="66.0"
+                            value="${row.weight}"
+                            onchange="updateTrackerCell(${idx}, 'weight', this.value)"
+                            class="w-20 bg-[#0b0f17] border border-[#1e293b] focus:border-cyan-400 focus:outline-none rounded-lg px-2.5 py-1 text-white"
+                          />
+                        </td>
+                        <td class="py-1.5 px-3">
+                          <input
+                            type="number"
+                            step="0.1"
+                            placeholder="36.5"
+                            value="${row.chest}"
+                            onchange="updateTrackerCell(${idx}, 'chest', this.value)"
+                            class="w-20 bg-[#0b0f17] border border-[#1e293b] focus:border-cyan-400 focus:outline-none rounded-lg px-2.5 py-1 text-white"
+                          />
+                        </td>
+                        <td class="py-1.5 px-3">
+                          <input
+                            type="number"
+                            step="0.1"
+                            placeholder="32.0"
+                            value="${row.waist}"
+                            onchange="updateTrackerCell(${idx}, 'waist', this.value)"
+                            class="w-20 bg-[#0b0f17] border border-[#1e293b] focus:border-cyan-400 focus:outline-none rounded-lg px-2.5 py-1 text-white"
+                          />
+                        </td>
+                        <td class="py-2 px-3 text-slate-400 hidden sm:table-cell">${milestone}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderWorkoutDay(dayKey) {
+      const day = WORKOUT_DAYS[dayKey];
+      const totalItems = day.exercises.length + 1;
+      const completedCount =
+        day.exercises.filter(ex => checkedExercises[ex.id]).length +
+        (checkedExercises[`${dayKey}-finisher`] ? 1 : 0);
+      const pct = Math.round((completedCount / totalItems) * 100);
+
+      return `
+        <div class="space-y-5">
+          <!-- Day Header & 80-Minute Timeline -->
+          <section class="bg-[#131926] border border-[#1e293b] rounded-2xl p-5">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">${day.focus}</span>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">${day.dayTitle}</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">${day.objective}</p>
+              </div>
+              <div class="flex items-center gap-2 self-start shrink-0">
+                <div class="px-3 py-1.5 rounded-xl bg-[#0b0f17] border border-[#1e293b] font-mono text-xs">
+                  Progress: <span class="text-cyan-400 font-bold">${completedCount}/${totalItems}</span> (${pct}%)
+                </div>
+                <button
+                  type="button"
+                  onclick="resetDayChecks('${dayKey}')"
+                  class="px-3 py-1.5 rounded-xl bg-[#0b0f17] hover:bg-rose-950/50 border border-[#1e293b] hover:border-rose-500/40 text-slate-400 hover:text-rose-300 font-mono text-xs transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- 80-Minute Session Split Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-[#1e293b] font-mono text-xs">
+              <div class="bg-[#0b0f17] border border-[#1e293b] rounded-xl px-3 py-2">
+                <span class="text-slate-400 block text-[10px]">MIN 00–10</span>
+                <span class="text-slate-200 font-semibold">${day.timeline.warmup}</span>
+              </div>
+              <div class="bg-[#0b0f17] border border-cyan-500/30 rounded-xl px-3 py-2">
+                <span class="text-cyan-400 block text-[10px]">MIN 10–55</span>
+                <span class="text-white font-semibold">${day.timeline.lifting}</span>
+              </div>
+              <div class="bg-[#0b0f17] border border-emerald-500/30 rounded-xl px-3 py-2">
+                <span class="text-emerald-400 block text-[10px]">MIN 55–80 (POST-LIFT)</span>
+                <span class="text-slate-200 font-semibold">${day.timeline.finisher}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Exercise Cards List -->
+          <section class="space-y-3.5">
+            ${day.exercises.map((ex, idx) => {
+              const isDone = !!checkedExercises[ex.id];
+              const safeTitle = ex.name.replace(/'/g, "\\'");
+              const safeTarget = ex.target.replace(/'/g, "\\'");
+              return `
+                <article class="bg-[#131926] border ${isDone ? 'border-cyan-500/60 bg-[#131926]/80' : 'border-[#1e293b]'} rounded-2xl p-4 sm:p-5 transition-all">
+                  <div class="flex flex-col sm:flex-row gap-4 items-start">
+                    <!-- High-Resolution Anatomical Exercise Illustration -->
+                    <button
+                      type="button"
+                      onclick="openImageModal('${safeTitle}', '${safeTarget}', '${ex.img}')"
+                      title="Tap to enlarge form guide"
+                      class="group relative w-full sm:w-44 h-32 shrink-0 rounded-xl overflow-hidden border border-[#1e293b] hover:border-cyan-400 bg-white flex items-center justify-center p-1.5 transition-all cursor-zoom-in"
+                    >
+                      <img
+                        src="${ex.img}"
+                        alt="${ex.name}"
+                        loading="lazy"
+                        class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                      />
+                      <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/85 text-cyan-300 font-mono text-[9px] opacity-90 group-hover:opacity-100">
+                        Zoom
+                      </span>
+                    </button>
+
+                    <!-- Exercise Details -->
+                    <div class="flex-1 min-w-0 w-full">
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-mono text-xs text-cyan-400 font-bold">0${idx + 1}</span>
+                            <h3 class="text-base sm:text-lg font-bold ${isDone ? 'line-through text-slate-400' : 'text-white'}">
+                              ${ex.name}
+                            </h3>
+                          </div>
+                          <p class="text-xs font-medium text-cyan-300/90 mt-0.5">
+                            Target: ${ex.target}
+                          </p>
+                        </div>
+
+                        <!-- Interactive Completion Checkbox -->
+                        <button
+                          type="button"
+                          onclick="toggleExerciseCheck('${ex.id}')"
+                          aria-label="Mark ${ex.name} complete"
+                          class="shrink-0 w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                            isDone
+                              ? 'bg-cyan-500 border-cyan-400 text-slate-950 font-bold cyan-glow'
+                              : 'bg-[#0b0f17] border-[#1e293b] text-slate-500 hover:border-cyan-500/50 hover:text-cyan-300'
+                          }"
+                        >
+                          ${isDone ? '✓' : ''}
+                        </button>
+                      </div>
+
+                      <!-- Sets & Starting Weight Badges -->
+                      <div class="flex flex-wrap items-center gap-2 mt-2.5 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-[#0b0f17] border border-[#1e293b] text-white font-semibold">
+                          Sets: ${ex.setsReps}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
+                          Start: ${ex.startWeight}
+                        </span>
+                      </div>
+
+                      <!-- Form & Execution Cue -->
+                      <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                        <span class="font-mono text-slate-400 uppercase text-[11px]">Form Cue:</span> ${ex.cue}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- Post-Workout Abs & Cardio Finisher Card -->
+          ${(() => {
+            const finKey = `${dayKey}-finisher`;
+            const finDone = !!checkedExercises[finKey];
+            return `
+              <section class="bg-gradient-to-br from-[#131926] to-[#0f172a] border ${finDone ? 'border-emerald-500/60' : 'border-cyan-500/40'} rounded-2xl p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                      Mandatory Post-Lifting Finisher
+                    </span>
+                    <h3 class="text-lg font-bold text-white mt-2">${day.finisher.title}</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">${day.finisher.whyAfter}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="toggleExerciseCheck('${finKey}')"
+                    aria-label="Mark cardio finisher complete"
+                    class="shrink-0 w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                      finDone
+                        ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold'
+                        : 'bg-[#0b0f17] border-[#1e293b] text-slate-500 hover:border-emerald-400/50 hover:text-emerald-300'
+                    }"
+                  >
+                    ${finDone ? '✓' : ''}
+                  </button>
+                </div>
+
+                <div class="mt-4 space-y-2.5">
+                  ${day.finisher.items.map(item => `
+                    <div class="p-3 rounded-xl bg-[#0b0f17]/90 border border-[#1e293b] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <span class="font-semibold text-sm text-cyan-300">${item.name}</span>
+                      <span class="font-mono text-xs text-slate-300">${item.protocol}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          })()}
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      if (activeTab === 'faq') {
+        container.innerHTML = renderFAQ();
+      } else if (WORKOUT_DAYS[activeTab]) {
+        container.innerHTML = renderWorkoutDay(activeTab);
+      } else {
+        activeTab = 'faq';
+        container.innerHTML = renderFAQ();
+      }
+    }
+
+    // =========================================================================
+    // 5. HASH ROUTING & INITIALIZATION
+    // =========================================================================
+    function selectTab(tabId, updateHash = true) {
+      const valid = TABS.some(t => t.id === tabId);
+      activeTab = valid ? tabId : 'faq';
+      if (updateHash) {
+        try {
+          history.replaceState(null, '', `#${activeTab}`);
+        } catch (e) {
+          window.location.hash = activeTab;
+        }
+      }
+      renderTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncFromHash() {
+      const rawHash = (window.location.hash || '').replace('#', '').toLowerCase().trim();
+      if (TABS.some(t => t.id === rawHash)) {
+        activeTab = rawHash;
+      } else {
+        activeTab = 'faq';
+      }
+      renderTabs();
+      renderContent();
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncFromHash();
+    });
+  </script>
+</body>
+</html>
