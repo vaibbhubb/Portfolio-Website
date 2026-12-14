@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script data-goatcounter="https://vaibbhubb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money — Android Spending & Savings Tracker | vaibbhubb</title>
+    <meta name="description" content="Meet Money, a personal Android finance app by Vaibhav Gupta. Track spending, accounts, savings goals, and get a conversational AI money coach.">
+    <meta name="author" content="Vaibhav Gupta">
+    <meta name="keywords" content="Money Android app, expense tracker, spending tracker, savings goals, Vaibhav Gupta, vaibbhubb">
+    <link rel="canonical" href="https://vaibbhubb.in/money/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vaibbhubb.in/money/">
+    <meta property="og:title" content="Money — Android Spending & Savings Tracker">
+    <meta property="og:description" content="A personal Android finance app I built to make spending, balances, and savings easier to understand.">
+    <meta property="og:site_name" content="vaibbhubb.in">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Money — Android Spending & Savings Tracker">
+    <meta name="twitter:description" content="Track spending, accounts, and savings goals with Money, my Android finance app.">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .money-page {
+            width: min(100% - 32px, 1040px);
+            margin: 0 auto;
+            padding: 44px 0 80px;
+        }
+
+        .money-page-hero {
+            padding: 54px clamp(22px, 6vw, 64px);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 24px;
+            background:
+                radial-gradient(ellipse at 85% 15%, rgba(0, 210, 255, 0.16), transparent 44%),
+                linear-gradient(145deg, #121a1e, #101113 64%);
+        }
+
+        .money-page-eyebrow {
+            color: #00d2ff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .money-page-hero h1 {
+            max-width: 760px;
+            margin: 18px 0;
+            font-size: clamp(2.6rem, 8vw, 5.2rem);
+            line-height: 1.05;
+        }
+
+        .money-page-hero h1 span {
+            color: #00d2ff;
+        }
+
+        .money-page-lead {
+            max-width: 680px;
+            color: #b0b0b0;
+            font-size: clamp(16px, 2.2vw, 19px);
+            line-height: 1.75;
+        }
+
+        .money-page-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .money-page-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 9px;
+            color: #e8f4f7;
+            background: rgba(255, 255, 255, 0.04);
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .money-page-actions a:hover {
+            transform: translateY(-2px);
+            border-color: #00d2ff;
+        }
+
+        .money-page-actions .money-page-download {
+            border-color: #00d2ff;
+            color: #081014;
+            background: #00d2ff;
+        }
+
+        .money-page-content {
+            display: grid;
+            gap: 54px;
+            margin: 54px auto 0;
+            max-width: 880px;
+        }
+
+        .money-page-content h2 {
+            margin-bottom: 14px;
+            color: #fff;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+        }
+
+        .money-page-content p {
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .money-page-content p + p {
+            margin-top: 14px;
+        }
+
+        .money-feature-grid,
+        .money-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .money-feature-card,
+        .money-stack-card {
+            padding: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .money-feature-card i,
+        .money-stack-card i {
+            margin-bottom: 14px;
+            color: #00d2ff;
+            font-size: 21px;
+        }
+
+        .money-feature-card h3,
+        .money-stack-card h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .money-feature-card p,
+        .money-stack-card p {
+            font-size: 14px;
+        }
+
+        .money-install-steps {
+            margin: 20px 0 0;
+            padding-left: 22px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .money-install-steps li + li {
+            margin-top: 8px;
+        }
+
+        .money-page-content a {
+            color: #00d2ff;
+        }
+
+        @media (max-width: 640px) {
+            .money-page {
+                padding-top: 24px;
+            }
+
+            .money-page-hero {
+                padding: 34px 22px;
+                border-radius: 18px;
+            }
+
+            .money-page-actions {
+                flex-direction: column;
+            }
+
+            .money-page-actions a {
+                width: 100%;
+            }
+
+            .money-feature-grid,
+            .money-stack-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .money-page-content {
+                gap: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="../" class="logo" aria-label="vaibbhubb.in home">vaibbhubb<span>.in</span></a>
+    </nav>
+
+    <main class="money-page">
+        <header class="money-page-hero">
+            <p class="money-page-eyebrow"><i class="fab fa-android"></i> A personal finance app for Android</p>
+            <h1>Money, made <span>easier to understand.</span></h1>
+            <p class="money-page-lead">
+                I built Money to help me keep track of everyday spending, account balances, and savings goals in one place.
+                It turns scattered transactions into a clearer picture of where my money goes.
+            </p>
+            <div class="money-page-actions">
+                <a class="money-page-download" href="https://github.com/vaibbhubb/Money/releases/latest/download/app-debug.apk">
+                    <i class="fas fa-download"></i> Download APK for Android
+                </a>
+                <a href="https://github.com/vaibbhubb/Money" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> View source on GitHub
+                </a>
+            </div>
+        </header>
+
+        <div class="money-page-content">
+            <section aria-labelledby="money-purpose">
+                <h2 id="money-purpose">A clearer view of everyday spending</h2>
+                <p>
+                    Money is a personal expense and savings tracker. I wanted one place to review transactions, understand
+                    monthly spending by category, keep account balances up to date, and see how I am progressing toward
+                    a savings goal.
+                </p>
+                <p>
+                    Transactions can be added manually or pasted from a bank alert. If I choose to connect Gmail, I can
+                    sync bank-alert emails with read-only access; the sync is user-initiated. The app also includes a
+                    conversational Money Coach for questions about balances, expenses, and savings.
+                </p>
+            </section>
+
+            <section aria-labelledby="money-features">
+                <h2 id="money-features">What it helps me do</h2>
+                <div class="money-feature-grid">
+                    <article class="money-feature-card">
+                        <i class="fas fa-list-check" aria-hidden="true"></i>
+                        <h3>Keep a searchable ledger</h3>
+                        <p>Add, search, categorize, and review transactions across accounts.</p>
+                    </article>
+                    <article class="money-feature-card">
+                        <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                        <h3>See where money goes</h3>
+                        <p>Explore monthly spending by category and spot uncategorized transactions that need attention.</p>
+                    </article>
+                    <article class="money-feature-card">
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
+                        <h3>Follow savings goals</h3>
+                        <p>Set monthly income and savings targets, then review estimated savings and spending progress.</p>
+                    </article>
+                    <article class="money-feature-card">
+                        <i class="fas fa-comments" aria-hidden="true"></i>
+                        <h3>Chat with the Money Coach</h3>
+                        <p>Ask conversational questions about your recorded balances, spending, or savings.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="money-build">
+                <h2 id="money-build">How I built it</h2>
+                <p>
+                    Money is a native Android app written in Kotlin, with its screens built using Jetpack Compose.
+                    Firebase Authentication handles Google sign-in, and Cloud Firestore stores each user's app data in
+                    user-scoped records. The optional bank-alert sync uses Gmail's read-only scope, while the
+                    conversational coach is powered by Gemini through Firebase AI Logic.
+                </p>
+                <div class="money-stack-grid">
+                    <article class="money-stack-card">
+                        <i class="fab fa-android" aria-hidden="true"></i>
+                        <h3>Kotlin + Jetpack Compose</h3>
+                        <p>A native Android interface for the home view, ledger, savings insights, and coach.</p>
+                    </article>
+                    <article class="money-stack-card">
+                        <i class="fas fa-cloud" aria-hidden="true"></i>
+                        <h3>Firebase</h3>
+                        <p>Google sign-in and user-scoped Cloud Firestore data.</p>
+                    </article>
+                    <article class="money-stack-card">
+                        <i class="fab fa-google" aria-hidden="true"></i>
+                        <h3>Optional Gmail sync</h3>
+                        <p>User-started import of bank alerts with read-only Gmail access.</p>
+                    </article>
+                    <article class="money-stack-card">
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <h3>Gemini Money Coach</h3>
+                        <p>A chat interface for questions grounded in the app's recorded financial overview.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="money-install">
+                <h2 id="money-install">Get the Android app</h2>
+                <p>
+                    Money runs on Android 7.0 (API 24) and newer. Download the APK directly to your phone from the
+                    <a href="https://github.com/vaibbhubb/Money/releases/latest/download/app-debug.apk">latest GitHub Release</a>.
+                </p>
+                <ol class="money-install-steps">
+                    <li>Tap the download button above on your Android phone.</li>
+                    <li>Open the downloaded APK and follow Android's installation prompt.</li>
+                    <li>If Android asks, allow your browser or file manager to install apps from that source.</li>
+                </ol>
+                <p>
+                    Google sign-in is needed to use the app. Gmail sync is optional and requires a separate permission
+                    grant; it is only used when you choose to sync.
+                </p>
+            </section>
+
+            <section aria-label="More about Money">
+                <h2>Explore the project</h2>
+                <p>
+                    <a href="https://github.com/vaibbhubb/Money">Browse the source code and project README on GitHub</a>,
+                    or <a href="../">return to my portfolio</a>.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 <strong>vaibbhubb</strong> (Vaibhav Gupta). All rights reserved.</p>
+        <p class="footer-links">
+            <a href="../">Home</a> &bull;
+            <a href="https://github.com/vaibbhubb/Money" target="_blank" rel="noopener noreferrer">Money on GitHub</a>
+        </p>
+    </footer>
+</body>
+
+</html>
