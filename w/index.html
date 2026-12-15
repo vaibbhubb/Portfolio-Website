@@ -52,6 +52,21 @@
       margin: 0;
     }
   </style>
+<style>
+    .poses {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#243244}
+    .pose {display:flex;flex-direction:column;background:#0b1019;color:#d5f8ff;font:600 12px/1.3 Inter,sans-serif;text-align:center}
+    .pose img {width:100%;aspect-ratio:3/2;object-fit:contain;margin:auto}
+    .pose span {padding:7px 2px;background:#142333}
+    .preview {width:100%;max-width:480px;flex-shrink:0;border-radius:12px;overflow:hidden;cursor:zoom-in}
+    .preview:hover {outline:2px solid #22d3ee}
+    @media(min-width:800px){.preview{width:42%}}
+    #image-modal {overflow:auto;align-items:safe center}
+    #modal-img svg, #modal-img img {max-height:60dvh}
+    @media(max-width:620px) and (orientation:portrait){
+      #modal-img {grid-template-columns:1fr}
+      #modal-img svg, #modal-img img {max-height:31dvh}
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
@@ -96,21 +111,19 @@
     Saved to local device
   </div>
 
-  <!-- Full-Screen Anatomical Image Inspection Modal -->
+  <!-- Full-Screen Exercise Photo Inspection Modal -->
   <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-[#131926] border border-cyan-500/40 rounded-2xl overflow-hidden shadow-2xl">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-[#131926] border border-cyan-500/40 rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-4 py-3 border-b border-[#1e293b]">
         <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Anatomical Form Guide</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">Form guide</span>
           <h4 id="modal-title" class="text-sm sm:text-base font-bold text-white"></h4>
         </div>
         <button type="button" onclick="closeImageModal()" class="px-3 py-1 rounded-lg bg-[#0b0f17] hover:bg-slate-800 border border-[#1e293b] text-xs font-mono text-slate-300">
           Close &times;
         </button>
       </div>
-      <div class="bg-white p-3 sm:p-4 flex items-center justify-center">
-        <img id="modal-img" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded-lg" />
-      </div>
+      <div id="modal-img" class="poses"></div>
       <div class="px-4 py-2.5 bg-[#0b0f17] border-t border-[#1e293b] flex items-center justify-between text-xs">
         <span id="modal-target" class="text-cyan-300 font-medium"></span>
         <span class="font-mono text-[11px] text-slate-400">Tap outside to close</span>
@@ -119,39 +132,73 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. HIGH-RESOLUTION ANATOMICAL EXERCISE ILLUSTRATIONS
-    // =========================================================================
+    // Each guide pairs one exercise directory with two visible positions.
     const EXERCISE_IMAGES = {
-      benchFlat: 'images/10_flat_barbell_bench_press.png',
-      inclineDbPress: 'images/07_incline_dumbbell_press.png',
-      pecDeckFly: 'images/21_pec_deck_chest_fly.png',
-      tricepOverhead: 'images/17_seated_overhead_dumbbell_tricep_extension.png',
-      tricepPushdown: 'images/06_cable_tricep_rope_pushdown.png',
-      latPulldown: 'images/19_wide_grip_lat_pulldown.png',
-      seatedRow: 'images/12_seated_cable_row.png',
-      straightArmPull: 'images/14_straight_arm_cable_pulldown.png',
-      bicepCurl: 'images/02_standing_alternating_dumbbell_bicep_curl.png',
-      facePull: 'images/16_cable_rope_face_pull.png',
-      squat: 'images/15_barbell_back_squat.png',
-      rdl: 'images/11_dumbbell_romanian_deadlift.png',
-      legPress: 'images/03_45_degree_leg_press.png',
-      calfRaise: 'images/20_standing_calf_raise.png',
-      inclineBbPress: 'images/22_incline_barbell_bench_press.png',
-      shoulderPress: 'images/18_seated_dumbbell_overhead_shoulder_press.png',
-      lateralRaise: 'images/04_standing_dumbbell_lateral_raise.png',
-      lowToHighFly: 'images/09_low_to_high_cable_crossover_fly.png',
-      benchDips: 'images/27_bench_dips.png',
-      singleArmRow: 'images/23_single_arm_dumbbell_row.png',
-      neutralLatPull: 'images/05_close_neutral_grip_v_bar_lat_pulldown.png',
-      rearDeltFly: 'images/28_reverse_pec_deck_rear_delt_fly.png',
-      inclineCurl: 'images/13_seated_incline_dumbbell_bicep_curl.png',
-      hammerCurl: 'images/26_standing_dumbbell_hammer_curl.png',
-      deadlift: 'images/01_conventional_barbell_deadlift.png',
-      splitSquat: 'images/25_bulgarian_split_squat.png',
-      pushup: 'images/24_push_ups.png',
-      cableLateral: 'images/08_single_arm_cable_lateral_raise.png'
+      benchFlat: ["Barbell_Bench_Press_-_Medium_Grip", "Arms extended", "Bar at chest"],
+      inclineDbPress: ["Incline_Dumbbell_Press", "At shoulders", "Press up"],
+      pecDeckFly: ["Butterfly", "Arms wide", "Bring together"],
+      tricepOverhead: ["Seated_Triceps_Press", "Lower behind head", "Extend"],
+      tricepPushdown: ["Triceps_Pushdown_-_Rope_Attachment", "Elbows bent", "Press down"],
+      latPulldown: ["Wide-Grip_Lat_Pulldown", "Reach up", "Pull down"],
+      seatedRow: ["Seated_Cable_Rows", "Reach forward", "Row in"],
+      straightArmPull: ["Straight-Arm_Pulldown", "Arms forward", "Sweep down"],
+      bicepCurl: ["Dumbbell_Bicep_Curl", "Arms down", "Curl up"],
+      facePull: ["Face_Pull", "Reach", "Pull to face"],
+      squat: ["Barbell_Squat", "Stand", "Squat"],
+      rdl: "hip-hinge-diagram",
+      legPress: ["Leg_Press", "Legs extended", "Lower sled"],
+      calfRaise: ["Standing_Calf_Raises", "Heels down", "Heels up"],
+      inclineBbPress: ["Barbell_Incline_Bench_Press_-_Medium_Grip", "Arms extended", "Lower bar"],
+      shoulderPress: ["Dumbbell_Shoulder_Press", "At shoulders", "Press up"],
+      lateralRaise: ["Side_Lateral_Raise", "Arms down", "Raise out"],
+      lowToHighFly: ["Low_Cable_Crossover", "Handles low", "Sweep up"],
+      benchDips: ["Bench_Dips", "Top", "Lower"],
+      barbellRow: ["Bent_Over_Barbell_Row", "Arms down", "Row to torso"],
+      singleArmRow: ["One-Arm_Dumbbell_Row", "Arm down", "Row up"],
+      rearDeltFly: ["Reverse_Machine_Flyes", "Reach forward", "Open wide"],
+      inclineCurl: ["Incline_Dumbbell_Curl", "Arms down", "Curl up"],
+      hammerCurl: ["Hammer_Curls", "Arms down", "Curl up"],
+      deadlift: ["Barbell_Deadlift", "Setup", "Stand"],
+      splitSquat: ["Split_Squat_with_Dumbbells", "Top", "Lower"],
+      pushup: ["Pushups", "High plank", "Lower"]
     };
+    // Side view, same leg and torso lengths in both positions.
+    function hingeGuide() {
+      return [false,true].map(low => `<span class="pose">
+        <svg viewBox="0 0 240 160" role="img" aria-label="Dumbbell Romanian deadlift: ${low?'hips back, knees slightly bent':'standing with weights at thighs'}">
+          <path stroke="#475569" d="M30 149H210"/>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path stroke="#94a3b8" stroke-width="10" d="M115 142L118 108 ${low?'91 82':'112 71'}"/>
+            <path stroke="#e2e8f0" stroke-width="9" d="M111 144H132"/>
+            <g transform="${low?'translate(91 82) rotate(64)':'translate(112 71)'}">
+              <path stroke="#0891b2" stroke-width="19" d="M0 0V-40"/>
+              <path stroke="#67e8f9" stroke-width="2" d="M-10 0V-46"/>
+              <circle cx="2" cy="-57" r="9" fill="#fecda5"/>
+              <path stroke="#fecda5" stroke-width="4" d="M0 -45L2 -52"/>
+            </g>
+            <path stroke="#fecda5" stroke-width="8" d="${low?'M127 65L126 116':'M112 31L122 81'}"/>
+            <g transform="${low?'translate(126 116)':'translate(122 81)'}">
+              <circle r="10" fill="#334155" stroke="#f8fafc" stroke-width="2"/><circle r="3" fill="#94a3b8"/>
+            </g>
+            ${low?'<path stroke="#67e8f9" stroke-width="3" d="M73 82H39L46 75M39 82L46 89"/>':''}
+          </g>
+        </svg><span>${low?'Hips back':'Stand tall'}</span></span>`).join('');
+    }
+    function formPhotos(ex) {
+      if (ex.img === EXERCISE_IMAGES.rdl) return hingeGuide();
+      const [folder, ...labels] = ex.img;
+      return labels.map((label, i) => `<span class="pose">
+        <img src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/1970b4a8326c2e2f65d289aca7f9b7420fddf48e/exercises/${folder}/${i}.jpg"
+          onerror="retryPhoto(this)" alt="${ex.name} — ${label}">
+        <span>${label}</span></span>`).join('');
+    }
+    function retryPhoto(photo) {
+      if (photo.src.includes('raw.githubusercontent.com')) {
+        photo.src = photo.src.replace('raw.githubusercontent.com/yuhonas/free-exercise-db/1970b4a8326c2e2f65d289aca7f9b7420fddf48e','cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main');
+      } else {
+        photo.replaceWith(document.createTextNode('Photo unavailable'));
+      }
+    }
 
     // =========================================================================
     // 2. COMPLETE WORKOUT & FAQ DATA STRUCTURE
@@ -177,7 +224,7 @@
             id: 'mon-1',
             name: 'Flat Barbell Bench Press',
             setsReps: '4 × 6–8',
-            startWeight: '30–35 kg BB (or 15 kg DBs)',
+            startWeight: '30–35 kg BB',
             target: 'Mid-Pectorals, Anterior Deltoids & Triceps',
             cue: 'Pinch shoulder blades back, tuck elbows at 45°, lower bar to mid-chest with control, press explosively without bouncing.',
             img: EXERCISE_IMAGES.benchFlat
@@ -193,7 +240,7 @@
           },
           {
             id: 'mon-3',
-            name: 'Pec-Deck / Cable Chest Fly',
+            name: 'Pec-Deck Chest Fly',
             setsReps: '3 × 12–15',
             startWeight: '20–25 kg Stack',
             target: 'Inner & Outer Pectoral Isolation',
@@ -202,7 +249,7 @@
           },
           {
             id: 'mon-4',
-            name: 'Overhead Dumbbell Tricep Extension',
+            name: 'Seated Overhead Dumbbell Triceps Extension',
             setsReps: '3 × 10–12',
             startWeight: '12.5–15 kg Single DB',
             target: 'Triceps Long Head (Arm Thickness)',
@@ -237,7 +284,7 @@
         exercises: [
           {
             id: 'tue-1',
-            name: 'Lat Pulldown / Assisted Pull-ups',
+            name: 'Wide-Grip Lat Pulldown',
             setsReps: '4 × 6–8',
             startWeight: '35–40 kg Stack',
             target: 'Latissimus Dorsi (Upper Back Width)',
@@ -246,7 +293,7 @@
           },
           {
             id: 'tue-2',
-            name: 'Seated Cable / Chest-Supported Row',
+            name: 'Seated Cable Row',
             setsReps: '4 × 8–10',
             startWeight: '35–40 kg Stack',
             target: 'Mid-Back, Rhomboids & Lats',
@@ -264,7 +311,7 @@
           },
           {
             id: 'tue-4',
-            name: 'Standing Dumbbell / Barbell Curl',
+            name: 'Standing Dumbbell Curl',
             setsReps: '3 × 10',
             startWeight: '10 kg DBs (Goal: 12.5 kg)',
             target: 'Biceps Brachii',
@@ -301,7 +348,7 @@
             id: 'wed-1',
             name: 'Barbell Back Squat',
             setsReps: '4 × 6–8',
-            startWeight: '25–35 kg BB (or 17.5 kg Goblet)',
+            startWeight: '25–35 kg BB',
             target: 'Quadriceps, Glutes & Core Bracing',
             cue: 'Feet shoulder-width apart, brace abs hard. Sit hips back and down until thighs hit parallel, drive up through mid-foot.',
             img: EXERCISE_IMAGES.squat
@@ -312,7 +359,7 @@
             setsReps: '3 × 8–10',
             startWeight: '12.5–15 kg DBs',
             target: 'Hamstrings, Glutes & Spinal Erectors',
-            cue: 'Keep knees softly unlocked and spine flat. Push hips straight backward until deep hamstring stretch, squeeze glutes up.',
+            cue: 'Keep a soft knee bend and push your hips back. Stop at a hamstring stretch without rounding your back.',
             img: EXERCISE_IMAGES.rdl
           },
           {
@@ -353,7 +400,7 @@
         exercises: [
           {
             id: 'thu-1',
-            name: 'Incline Barbell / Smith Press',
+            name: 'Incline Barbell Bench Press',
             setsReps: '4 × 6–8',
             startWeight: '25–30 kg Total',
             target: 'Clavicular (Upper) Chest Head',
@@ -375,7 +422,7 @@
             setsReps: '4 × 12–15',
             startWeight: '5 kg DBs (Goal: 7.5 kg)',
             target: 'Lateral (Side) Deltoids — Shoulder Width',
-            cue: 'Lead with elbows up to shoulder height (like pouring water). Lower over 2 full seconds; do not shrug traps.',
+            cue: 'Lead with elbows up to shoulder height. Lower over 2 full seconds; do not shrug traps.',
             img: EXERCISE_IMAGES.lateralRaise
           },
           {
@@ -389,7 +436,7 @@
           },
           {
             id: 'thu-5',
-            name: 'Bench Dips / Skull Crushers',
+            name: 'Bench Dips',
             setsReps: '3 × 10',
             startWeight: 'Bodyweight (+5 kg Plate)',
             target: 'Triceps & Lower Chest Tie-In',
@@ -419,7 +466,7 @@
             startWeight: '25–30 kg Barbell',
             target: 'Upper/Mid Back, Traps, Lats & Rear Delts',
             cue: 'Hinge torso to 45° with flat spine. Pull barbell into lower sternum/upper stomach and lower under full control.',
-            img: EXERCISE_IMAGES.neutralLatPull
+            img: EXERCISE_IMAGES.barbellRow
           },
           {
             id: 'fri-2',
@@ -434,7 +481,7 @@
             id: 'fri-3',
             name: 'Reverse Pec-Deck Rear Delt Fly',
             setsReps: '3 × 15',
-            startWeight: '15–20 kg (or 5 kg DBs)',
+            startWeight: '15–20 kg',
             target: 'Posterior (Rear) Deltoids',
             cue: 'Sweep hands wide in an arc using the back of your shoulders rather than pinching shoulder blades together early.',
             img: EXERCISE_IMAGES.rearDeltFly
@@ -504,12 +551,12 @@
           },
           {
             id: 'sat-4',
-            name: 'Cable / Dumbbell Lateral Raises',
-            setsReps: '3 × 15/arm',
-            startWeight: '2.5–5 kg Cable / 5 kg DB',
+            name: 'Dumbbell Lateral Raises',
+            setsReps: '3 × 15',
+            startWeight: '5 kg DBs',
             target: 'Side Delts (Weak-Point Volume)',
-            cue: 'Constant tension across the entire range of motion to break past the 5 kg lateral raise plateau.',
-            img: EXERCISE_IMAGES.cableLateral
+            cue: 'Raise both dumbbells out to shoulder height, then lower slowly without swinging.',
+            img: EXERCISE_IMAGES.lateralRaise
           }
         ],
         finisher: {
@@ -598,19 +645,25 @@
       showToast(`${day.dayTitle.split('—')[0].trim()} reset`);
     }
 
-    function openImageModal(title, target, imgSrc) {
+    let photoTrigger;
+    function openImageModal(day, index, button) {
+      const ex = WORKOUT_DAYS[day].exercises[index];
+      photoTrigger = button;
+      document.getElementById('modal-title').textContent = ex.name;
+      document.getElementById('modal-target').textContent = ex.cue;
+      document.getElementById('modal-img').innerHTML = formPhotos(ex);
       const modal = document.getElementById('image-modal');
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-target').textContent = `Trains: ${target}`;
-      const modalImg = document.getElementById('modal-img');
-      modalImg.src = imgSrc;
-      modalImg.alt = title;
       modal.classList.remove('hidden');
+      modal.querySelector('button').focus();
     }
-
     function closeImageModal() {
       document.getElementById('image-modal').classList.add('hidden');
+      photoTrigger?.focus({preventScroll:true});
+      photoTrigger = null;
     }
+    document.addEventListener('keydown', e => {
+      if (photoTrigger && e.key === 'Escape') closeImageModal();
+    });
 
     function updateTrackerCell(weekIndex, field, value) {
       if (!trackerRows[weekIndex]) return;
@@ -882,31 +935,18 @@
             </div>
           </section>
 
-          <!-- Exercise Cards List -->
+          <p class="text-xs text-slate-400">Exercise photos via <a class="underline" href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> · Tap a pair to see it larger.</p>
           <section class="space-y-3.5">
             ${day.exercises.map((ex, idx) => {
               const isDone = !!checkedExercises[ex.id];
-              const safeTitle = ex.name.replace(/'/g, "\\'");
-              const safeTarget = ex.target.replace(/'/g, "\\'");
               return `
                 <article class="bg-[#131926] border ${isDone ? 'border-cyan-500/60 bg-[#131926]/80' : 'border-[#1e293b]'} rounded-2xl p-4 sm:p-5 transition-all">
-                  <div class="flex flex-col sm:flex-row gap-4 items-start">
-                    <!-- High-Resolution Anatomical Exercise Illustration -->
-                    <button
-                      type="button"
-                      onclick="openImageModal('${safeTitle}', '${safeTarget}', '${ex.img}')"
-                      title="Tap to enlarge form guide"
-                      class="group relative w-full sm:w-44 h-32 shrink-0 rounded-xl overflow-hidden border border-[#1e293b] hover:border-cyan-400 bg-white flex items-center justify-center p-1.5 transition-all cursor-zoom-in"
-                    >
-                      <img
-                        src="${ex.img}"
-                        alt="${ex.name}"
-                        loading="lazy"
-                        class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                      />
-                      <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/85 text-cyan-300 font-mono text-[9px] opacity-90 group-hover:opacity-100">
-                        Zoom
-                      </span>
+                  <div class="flex flex-col min-[800px]:flex-row gap-4 items-start">
+                    <button type="button" class="poses preview"
+                      onclick="openImageModal('${dayKey}', ${idx}, this)"
+                      aria-label="Enlarge ${ex.name} form guide">
+                      ${formPhotos(ex)}
+                      <span class="col-span-2 text-xs text-cyan-300 py-1">Tap to enlarge</span>
                     </button>
 
                     <!-- Exercise Details -->
