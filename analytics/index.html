@@ -383,6 +383,8 @@
             .data-table tbody td { padding: 9px 12px; font-size: 0.78rem; }
             .data-table thead th { padding: 8px 12px; }
         }
+        .snapshot-note { color: var(--text-muted); font-size: .84rem; margin-top: .75rem; line-height: 1.5; }
+        .snapshot-note[data-stale="true"] { color: #ffcc80; }
     </style>
     <script src="data.js"></script>
 </head>
@@ -398,6 +400,7 @@
             <div class="badge"><i class="fas fa-chart-line"></i> Analytics Dashboard</div>
             <h1>Page <span>Analytics</span></h1>
             <p class="subtitle">Daily visits & hourly breakdowns across vaibbhubb.in</p>
+            <p class="snapshot-note" id="snapshot-note" role="status">Loading the latest saved snapshot…</p>
         </header>
 
 
@@ -430,7 +433,7 @@
                 <div class="stat-card">
                     <div class="stat-label">Today</div>
                     <div class="stat-value" id="stat-today">—</div>
-                    <div class="stat-sub">views today</div>
+                    <div class="stat-sub" id="stat-today-sub">not yet in snapshot</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Avg / Day</div>
@@ -496,7 +499,7 @@
         </div>
 
         <footer class="footer" id="footer" style="display: none;">
-            <p>Powered by <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> · Data refreshes on page load</p>
+            <p>Powered by <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a> · Snapshots are normally refreshed once a day</p>
         </footer>
 
     </main>
@@ -504,19 +507,50 @@
     <script>
         // ── Config ──────────────────────────────
         const DEFAULT_PATH = '__all__';
-        const ANALYTICS_START = '2026-08-27';
-
-        // Load data from data.js (sets window.GOATCOUNTER_DATA)
-        let currentData = normalizeData(window.GOATCOUNTER_DATA || { hits: [], total: 0, more: false });
+        const DAY_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
+        let currentData = null;
         let hideZeros = true;
 
-        // ── Init ────────────────────────────────
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', loadData);
+
+        async function loadData() {
+            showLoading();
+            let downloaded = null;
+            try {
+                // Revalidate the file on each load rather than treating an old browser cache as fresh.
+                const response = await fetch('data.json', { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+                if (response.ok) downloaded = normalizeData(await response.json());
+            } catch {
+                // The bundled copy is still useful on intermittent network errors.
+            }
+            currentData = downloaded || normalizeData(window.GOATCOUNTER_DATA);
+            if (!currentData) {
+                document.getElementById('snapshot-note').textContent = 'No verified snapshot available.';
+                showError('A valid analytics snapshot could not be loaded. Try again shortly.');
+                return;
+            }
+            renderFreshness(currentData, !downloaded);
             showDashboard();
             buildPageSelector(currentData);
             renderFromCache();
             showData();
-        });
+        }
+
+        function renderFreshness(data, usingFallback) {
+            const label = document.getElementById('snapshot-note');
+            const fetched = Date.parse(data.snapshot?.fetched_at || '');
+            const now = Date.now();
+            const coverage = data.through ? (data.snapshot ? 'Complete days through ' : 'Traffic through ') + fmtDisplay(data.through) + '.' : 'Coverage date unavailable.';
+            const stale = !Number.isFinite(fetched) || now - fetched > 36 * 60 * 60 * 1000 ||
+                (data.through && Date.parse(data.through) < now - 72 * 60 * 60 * 1000);
+            const date = Number.isFinite(fetched) ? new Date(fetched).toLocaleString('en-IN', {
+                dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
+            }) + ' IST' : 'unknown (older format)';
+            label.dataset.stale = String(Boolean(stale || usingFallback));
+            label.textContent = coverage + ' Snapshot updated: ' + date + '.' +
+                (usingFallback ? ' Showing the bundled last available snapshot.' : '') +
+                (stale ? ' Figures may be out of date.' : '');
+        }
 
         // ── UI states ───────────────────────────
         function showDashboard() {
@@ -552,31 +586,42 @@
         // ── Page change ─────────────────────────
         function onPageChange() { renderFromCache(); }
 
-        // ── Normalize data: fill missing dates ──
+        // Align pages only to dates explicitly covered by the provider, never to today's clock.
         function normalizeData(data) {
-            if (!data || !Array.isArray(data.hits)) return data;
-
-            const today = getDateString(new Date());
-            const dates = [];
-            for (let date = ANALYTICS_START; date <= today; date = addDays(date, 1)) {
-                dates.push(date);
+            if (!data || !Array.isArray(data.hits) || !Number.isSafeInteger(data.total) || data.total < 0 || data.more !== false) return null;
+            const dates = new Set();
+            let total = 0;
+            for (const hit of data.hits) {
+                if (!hit || !Number.isSafeInteger(hit.path_id) || typeof hit.path !== 'string' ||
+                    typeof hit.title !== 'string' || !Array.isArray(hit.stats) ||
+                    !Number.isSafeInteger(hit.count) || hit.count < 0) return null;
+                const seenDays = new Set();
+                let pageTotal = 0;
+                for (const day of hit.stats) {
+                    if (!day || !DAY_FORMAT.test(day.day) || seenDays.has(day.day) || !Number.isSafeInteger(day.daily) ||
+                        day.daily < 0 || !Array.isArray(day.hourly) || day.hourly.length !== 24 ||
+                        day.hourly.some(n => !Number.isSafeInteger(n) || n < 0) ||
+                        day.hourly.reduce((sum, n) => sum + n, 0) !== day.daily) return null;
+                    seenDays.add(day.day);
+                    dates.add(day.day);
+                    pageTotal += day.daily;
+                }
+                if (pageTotal !== hit.count) return null;
+                total += pageTotal;
             }
-
-            data.hits.forEach(hit => {
-                const statsByDate = new Map((hit.stats || []).map(stat => [stat.day, stat]));
-                hit.stats = dates.map(day => statsByDate.get(day) || {
-                    day,
-                    hourly: Array(24).fill(0),
-                    daily: 0
-                });
-            });
-            return data;
-        }
-
-        function addDays(date, amount) {
-            const next = new Date(date + 'T00:00:00');
-            next.setDate(next.getDate() + amount);
-            return getDateString(next);
+            if (total !== data.total) return null;
+            const days = [...dates].sort();
+            const latestObserved = days.at(-1) || '';
+            const through = DAY_FORMAT.test(data.snapshot?.through || '') ? data.snapshot.through : latestObserved;
+            if (latestObserved && through !== latestObserved) return null;
+            const hits = [];
+            for (const hit of data.hits) {
+                const statsByDate = new Map(hit.stats.map(stat => [stat.day, stat]));
+                // Reject inconsistent date coverage instead of inventing zeros.
+                if (statsByDate.size !== days.length) return null;
+                hits.push({ ...hit, stats: days.map(day => statsByDate.get(day)) });
+            }
+            return { ...data, through, hits };
         }
 
         // ── Build "All Pages" aggregate ─────────
@@ -586,7 +631,7 @@
 
             // Use the date range from the first hit
             const dates = hits[0].stats.map(s => s.day);
-            const totalCount = data.total || hits.reduce((s, h) => s + (h.count || 0), 0);
+            const totalCount = data.total;
 
             const stats = dates.map((day, i) => {
                 const hourly = Array(24).fill(0);
@@ -601,15 +646,7 @@
                 return { day, hourly, daily };
             });
 
-            return {
-                count: totalCount,
-                path: '__all__',
-                path_id: -1,
-                event: false,
-                title: 'All Pages',
-                max: Math.max(...stats.map(s => s.daily), 0),
-                stats
-            };
+            return { count: totalCount, stats };
         }
 
         // ── Build page selector from data ───────
@@ -631,7 +668,7 @@
 
             sorted.forEach(h => {
                 const opt = document.createElement('option');
-                opt.value = h.path;
+                opt.value = String(h.path_id);
                 opt.textContent = `${h.path} — ${h.title || ''} (${h.count || 0})`;
                 select.appendChild(opt);
             });
@@ -651,10 +688,10 @@
             if (selectedPath === '__all__') {
                 pathData = buildAggregateHit(data);
             } else {
-                pathData = hits.find(h => h.path === selectedPath);
+                pathData = hits.find(h => String(h.path_id) === selectedPath);
             }
 
-            if (!pathData) { renderEmpty(selectedPath); return; }
+            if (!pathData) { renderEmpty(data); return; }
 
             const stats = pathData.stats || [];
 
@@ -672,40 +709,44 @@
             let tableDaily = hideZeros ? daily.filter(d => d.count > 0) : daily;
             tableDaily.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-            renderStats(tableDaily, pathData, allDaily);
+            renderStats(pathData, allDaily);
             renderChart(allDaily);
             renderTable(tableDaily);
 
             // Date range
             if (allDaily.length > 0) {
-                const first = allDaily.find(d => d.count > 0) || allDaily[0];
+                const first = allDaily[0];
                 const last = allDaily[allDaily.length - 1];
                 document.getElementById('date-range-label').textContent =
                     `${fmtDisplay(first.date)} → ${fmtDisplay(last.date)}`;
             }
         }
 
-        function renderEmpty(path) {
-            ['stat-total', 'stat-today', 'stat-avg', 'stat-peak'].forEach(id =>
+        function renderEmpty(data) {
+            ['stat-total', 'stat-avg', 'stat-peak'].forEach(id =>
                 document.getElementById(id).textContent = '0');
-            document.getElementById('stat-peak-sub').textContent = 'no data';
-            document.getElementById('stat-total-sub').textContent = 'no visits';
+            updateToday(null, data.through === todayUTC());
+            document.getElementById('stat-peak-sub').textContent = 'no recorded visits';
+            document.getElementById('stat-total-sub').textContent = 'no recorded visits';
             document.getElementById('stat-avg-sub').textContent = '—';
             document.getElementById('chart-container').innerHTML =
-                `<div class="state-message empty" style="width:100%;padding:20px;">
-                    <i class="fas fa-inbox"></i><h4>No data for ${path}</h4>
-                    <p>No visits recorded yet.</p></div>`;
+                '<div class="state-message empty" style="width:100%;padding:20px;"><h4>No recorded visits in this snapshot</h4></div>';
             document.getElementById('table-body').innerHTML = '';
             document.getElementById('row-count').textContent = '0 days';
-            document.getElementById('date-range-label').textContent = 'No data';
+            document.getElementById('date-range-label').textContent = data.through ? 'Through ' + fmtDisplay(data.through) : 'No coverage date';
+        }
+
+        function updateToday(todayData, confirmedEmpty = false) {
+            const value = document.getElementById('stat-today');
+            const subtitle = document.getElementById('stat-today-sub');
+            value.textContent = todayData ? todayData.count.toLocaleString() : confirmedEmpty ? '0' : '—';
+            subtitle.textContent = todayData || confirmedEmpty ? 'so far at snapshot (UTC)' : 'daily snapshot excludes today (UTC)';
         }
 
         // ── Stats cards ─────────────────────────
-        function renderStats(tableDaily, pathData, allDaily) {
+        function renderStats(pathData, allDaily) {
             const total = pathData.count || allDaily.reduce((s, d) => s + d.count, 0);
-            const todayStr = fmtDate(new Date());
-            const todayData = allDaily.find(d => d.date === todayStr);
-            const todayCount = todayData ? todayData.count : 0;
+            const todayData = allDaily.find(d => d.date === todayUTC());
 
             const active = allDaily.filter(d => d.count > 0);
             const avg = active.length > 0 ? (total / active.length).toFixed(1) : '0';
@@ -715,7 +756,7 @@
 
             document.getElementById('stat-total').textContent = total.toLocaleString();
             document.getElementById('stat-total-sub').textContent = `across ${active.length} active days`;
-            document.getElementById('stat-today').textContent = todayCount.toLocaleString();
+            updateToday(todayData);
             document.getElementById('stat-avg').textContent = avg;
             document.getElementById('stat-avg-sub').textContent = `per active day`;
             document.getElementById('stat-peak').textContent = peakCount.toLocaleString();
@@ -766,7 +807,7 @@
         function renderTable(dailyData) {
             const tbody = document.getElementById('table-body');
             tbody.innerHTML = '';
-            const todayStr = fmtDate(new Date());
+            const todayStr = todayUTC();
 
             dailyData.forEach((d, i) => {
                 const isToday = d.date === todayStr;
@@ -819,14 +860,7 @@
         }
 
         // ── Helpers ─────────────────────────────
-        function getDateString(d) {
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-
-        function fmtDate(d) { return getDateString(d); }
+        function todayUTC() { return new Date().toISOString().slice(0, 10); }
 
         function fmtDisplay(s) {
             if (!s) return '—';
