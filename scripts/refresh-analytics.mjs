@@ -79,10 +79,13 @@ export async function requestPage(url, key, { fetcher = fetch, wait = sleep } = 
   }
 }
 
-export async function collectSnapshot({ key, end, previous, fetcher, wait, timestamp = () => new Date().toISOString() }) {
+export async function collectSnapshot({ key, end, through = end, previous, fetcher, wait, timestamp = () => new Date().toISOString() }) {
   if (!key?.trim()) throw new Error('Set GOATCOUNTER_API_KEY in the repository Actions secrets.');
   if (!datePattern.test(end) || end < start || !Number.isFinite(Date.parse(end))) {
     throw new Error('Invalid analytics end date.');
+  }
+  if (!datePattern.test(through) || through < start || through > end || !Number.isFinite(Date.parse(through))) {
+    throw new Error('Invalid analytics coverage date.');
   }
   const expectedDays = daysBetween(start, end);
   const seen = new Set();
@@ -101,16 +104,22 @@ export async function collectSnapshot({ key, end, previous, fetcher, wait, times
     if (result.more && rows.length === 0) throw new Error('GoatCounter pagination returned no progress.');
     if (result.more) continue;
 
-    const total = hits.reduce((sum, row) => sum + row.count, 0);
+    // Ask for the current day as an upper sentinel, then discard it. This
+    // keeps the last published day complete even if a date-only API end is midnight.
+    const coveredHits = hits.map(row => {
+      const stats = row.stats.filter(day => day.day <= through);
+      return { ...row, count: stats.reduce((sum, day) => sum + day.daily, 0), stats };
+    }).filter(row => row.count > 0);
+    const total = coveredHits.reduce((sum, row) => sum + row.count, 0);
     if (!count(total)) throw new Error('Analytics total is outside the supported range.');
     if (total === 0 && previous?.total > 0) {
       throw new Error('Refusing to replace a nonempty analytics snapshot with an unexpected zero.');
     }
     const priorEnd = previous?.snapshot?.through;
-    if (typeof priorEnd === 'string' && priorEnd > end) {
+    if (typeof priorEnd === 'string' && priorEnd > through) {
       throw new Error('Refusing to replace the latest analytics snapshot with an older one.');
     }
-    return { hits, total, more: false, snapshot: { fetched_at: timestamp(), through: end } };
+    return { hits: coveredHits, total, more: false, snapshot: { fetched_at: timestamp(), through } };
   }
   throw new Error('GoatCounter pagination exceeded the supported depth; keeping the last good snapshot.');
 }
@@ -124,11 +133,11 @@ export function serialize(snapshot) {
 
 async function main() {
   const previous = JSON.parse(await readFile('analytics/data.json', 'utf8'));
-  const snapshot = await collectSnapshot({
-    key: process.env.GOATCOUNTER_API_KEY,
-    end: new Date().toISOString().slice(0, 10),
-    previous,
-  });
+  const now = new Date();
+  const end = now.toISOString().slice(0, 10);
+  now.setUTCDate(now.getUTCDate() - 1);
+  const through = now.toISOString().slice(0, 10);
+  const snapshot = await collectSnapshot({ key: process.env.GOATCOUNTER_API_KEY, end, through, previous });
   const { json, javascript } = serialize(snapshot);
   await writeFile('analytics/data.json.tmp', json);
   await writeFile('analytics/data.js.tmp', javascript);

@@ -76,6 +76,24 @@ test('fetches all result pages, validates each, and marks the covered date', asy
   assert.equal(snapshot.hits.length, 2);
 });
 
+test('publishes complete days only and recalculates all counts after trimming today', async () => {
+  const nextDay = '2026-08-28';
+  const page = row(1, 4);
+  page.stats.push({ day: nextDay, daily: 3, hourly: hours(3) });
+  page.count = 7;
+  const snapshot = await collectSnapshot(options({
+    end: nextDay, through: day,
+    fetcher: async url => {
+      assert.equal(url.searchParams.get('end'), nextDay);
+      return response(api([page], 7));
+    },
+  }));
+  assert.equal(snapshot.snapshot.through, day);
+  assert.equal(snapshot.total, 4);
+  assert.equal(snapshot.hits[0].count, 4);
+  assert.deepEqual(snapshot.hits[0].stats.map(stat => stat.day), [day]);
+});
+
 test('rejects repeated pages and never replaces known traffic with unexplained zero', async () => {
   await assert.rejects(collectSnapshot(options({
     fetcher: async () => response(api([row(1, 4)], 4, true)),

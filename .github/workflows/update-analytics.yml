@@ -2,7 +2,7 @@ name: Update Analytics Data
 
 on:
   schedule:
-    - cron: '17 1 * * *' # Daily at 06:47 IST; avoid the busiest top-of-hour slot.
+    - cron: '17 12 * * *' # Daily at 17:47 IST, after yesterday ends across time zones.
   workflow_dispatch:
   pull_request:
     paths:

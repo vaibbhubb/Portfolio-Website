@@ -540,9 +540,9 @@
             const label = document.getElementById('snapshot-note');
             const fetched = Date.parse(data.snapshot?.fetched_at || '');
             const now = Date.now();
-            const coverage = data.through ? 'Traffic through ' + fmtDisplay(data.through) + '.' : 'Coverage date unavailable.';
+            const coverage = data.through ? (data.snapshot ? 'Complete days through ' : 'Traffic through ') + fmtDisplay(data.through) + '.' : 'Coverage date unavailable.';
             const stale = !Number.isFinite(fetched) || now - fetched > 36 * 60 * 60 * 1000 ||
-                (data.through && Date.parse(data.through) < now - 48 * 60 * 60 * 1000);
+                (data.through && Date.parse(data.through) < now - 72 * 60 * 60 * 1000);
             const date = Number.isFinite(fetched) ? new Date(fetched).toLocaleString('en-IN', {
                 dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
             }) + ' IST' : 'unknown (older format)';
@@ -740,7 +740,7 @@
             const value = document.getElementById('stat-today');
             const subtitle = document.getElementById('stat-today-sub');
             value.textContent = todayData ? todayData.count.toLocaleString() : confirmedEmpty ? '0' : '—';
-            subtitle.textContent = todayData || confirmedEmpty ? 'so far at snapshot (UTC)' : 'not yet in snapshot (UTC)';
+            subtitle.textContent = todayData || confirmedEmpty ? 'so far at snapshot (UTC)' : 'daily snapshot excludes today (UTC)';
         }
 
         // ── Stats cards ─────────────────────────
