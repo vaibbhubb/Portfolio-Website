@@ -4,9 +4,15 @@
   <!-- Homepage -->
   <url>
     <loc>https://vaibbhubb.in/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- About Vaibhav Gupta -->
+  <url>
+    <loc>https://vaibbhubb.in/about/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 
   <!-- Connect / Contact Page -->
