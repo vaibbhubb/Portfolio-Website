@@ -35,6 +35,7 @@
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gravitas+One&display=swap">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/assets/workout/showcase.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- JSON-LD Structured Data: WebSite (Google Site Name) & Person -->
@@ -76,6 +77,7 @@
 
     <nav>
         <a href="./" class="logo" aria-label="vaibbhubb.in home">vaibbhubb<span>.in</span></a>
+        <a class="project-nav-link" href="#apps">Apps</a>
     </nav>
 
     <section class="hero-container">
@@ -103,6 +105,7 @@
 
             <div class="btn-box">
                 <a href="connect/" class="btn">Contact Me</a>
+                <a href="#apps" class="project-nav-link portfolio-hero-apps">See my apps</a>
             </div>
         </div>
 
@@ -111,6 +114,50 @@
             <img src="images/profile.png" alt="Vaibhav Gupta" class="profile-img">
         </div>
 
+    </section>
+
+    <section class="project-shelf" id="apps" aria-labelledby="project-shelf-title">
+        <header class="project-shelf-head">
+            <p class="project-kicker">Built by Vaibhav</p>
+            <h2 id="project-shelf-title">Apps I’ve shipped.</h2>
+            <p>Two Android apps for things I wanted to track better.</p>
+        </header>
+
+        <div class="project-grid">
+            <article class="project-card project-card-workout" aria-labelledby="project-workout-title">
+                <div class="project-card-copy">
+                    <p class="project-kicker">01 / Fitness</p>
+                    <h3 id="project-workout-title">Workout</h3>
+                    <p>Plan a gym session, log workouts and meals, and see your progress.</p>
+                    <div class="project-actions">
+                        <a class="project-btn primary" href="/workout/">See Workout <span aria-hidden="true">↗</span></a>
+                        <a class="project-btn secondary" href="https://github.com/vaibbhubb/Workout/releases/download/v1.5.1/Workout-1.5.1.apk" aria-label="Download Workout for Android">Download APK</a>
+                    </div>
+                </div>
+                <div class="project-card-image" aria-hidden="true">
+                    <img src="/assets/workout/training.png" alt="" width="1080" height="2400" loading="lazy" decoding="async">
+                </div>
+            </article>
+
+            <article class="project-card project-card-money" id="money" aria-labelledby="project-money-title">
+                <div class="project-card-copy">
+                    <p class="project-kicker">02 / Personal finance</p>
+                    <h3 id="project-money-title">Money</h3>
+                    <p>Track spending across accounts, see where your money goes, and follow savings goals.</p>
+                    <div class="project-actions">
+                        <a class="project-btn primary" href="/money/">See Money <span aria-hidden="true">↗</span></a>
+                        <a class="project-btn secondary" href="https://github.com/vaibbhubb/Money/releases/download/v1.1.0/app-debug.apk" aria-label="Download Money for Android">Download APK</a>
+                    </div>
+                </div>
+                <div class="project-card-image project-money-art" aria-hidden="true">
+                    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" focusable="false">
+                        <rect x="16" y="16" width="128" height="128" rx="34" fill="#111d25" stroke="#426b7c" stroke-width="2"/>
+                        <path d="M43 105h75M53 91V73m18 18V61m18 30V68m18 23V48" stroke="#82d8fa" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M44 118h39" stroke="#426b7c" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </article>
+        </div>
     </section>
 
     <!-- Hobbies Banner Section -->
@@ -169,54 +216,6 @@
                     </div>
                     <h4>AI-Powered</h4>
                     <p>Powered by a language model fine-tuned with my personality, interests, and knowledge base.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Money Android App -->
-    <section class="money-showcase" id="money">
-        <div class="money-showcase-inner">
-            <div class="money-showcase-copy">
-                <span class="money-showcase-eyebrow"><i class="fab fa-android"></i> Built for Android</span>
-                <h2>Meet <span>Money</span></h2>
-                <p class="money-showcase-subtitle">
-                    A personal finance app I built to make everyday spending easier to track. Keep an eye on accounts,
-                    transactions, savings goals, and where your money goes.
-                </p>
-                <div class="money-showcase-actions">
-                    <a href="https://github.com/vaibbhubb/Money/releases/latest/download/app-debug.apk" class="money-download-btn">
-                        <i class="fas fa-download"></i> Download APK
-                    </a>
-                    <a href="money/" class="money-details-btn">Explore the app</a>
-                    <a href="https://github.com/vaibbhubb/Money" target="_blank" rel="noopener noreferrer" class="money-details-btn">
-                        View on GitHub <i class="fas fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-                <p class="money-showcase-note">For Android 7.0 and newer. Download and install directly on your phone.</p>
-            </div>
-
-            <div class="money-showcase-features" aria-label="Money app features">
-                <div class="money-showcase-card">
-                    <i class="fas fa-receipt"></i>
-                    <div>
-                        <h3>Track spending</h3>
-                        <p>Review and categorize transactions in one searchable ledger.</p>
-                    </div>
-                </div>
-                <div class="money-showcase-card">
-                    <i class="fas fa-piggy-bank"></i>
-                    <div>
-                        <h3>See your progress</h3>
-                        <p>Follow monthly spending, savings goals, and account balances.</p>
-                    </div>
-                </div>
-                <div class="money-showcase-card">
-                    <i class="fas fa-wand-magic-sparkles"></i>
-                    <div>
-                        <h3>Ask the Money Coach</h3>
-                        <p>Get a conversational view of your spending and savings.</p>
-                    </div>
                 </div>
             </div>
         </div>
